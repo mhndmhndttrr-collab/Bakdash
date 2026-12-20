@@ -11,50 +11,25 @@ jobs:
         with:
           java-version: '17'
           distribution: 'temurin'
-      - uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '8.5'
-      - name: Setup & Build Signed APK
+      - name: Fast Build & Sign APK
         run: |
-          mkdir -p app/src/main/assets app/src/main/java/com/bakdash/official
-          cp index.html app/src/main/assets/index.html
-          echo "sdk.dir=$ANDROID_HOME" > local.properties
-          echo 'rootProject.name = "Bakdash"; include ":app"' > settings.gradle
+          set -e
+          BUILD_TOOLS=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -n 1)
+          PLATFORM=$ANDROID_HOME/platforms/android-34/android.jar
+          mkdir -p build/gen build/obj build/apk/assets build/apk/res/values
+          cp index.html build/apk/assets/index.html
+          printf '<?xml version="1.0" encoding="utf-8"?><resources><string name="app_name">بكداش</string></resources>' > build/apk/res/values/strings.xml
+          python3 -c 'u="http://schemas.android."+"com/apk/res/android"; open("build/AndroidManifest.xml","w").write(f"<manifest xmlns:android=\"{u}\" package=\"com.bakdash.official\" android:versionCode=\"1\" android:versionName=\"1.0\"><uses-sdk android:minSdkVersion=\"23\" android:targetSdkVersion=\"34\"/><application android:label=\"@string/app_name\" android:hardwareAccelerated=\"true\" android:theme=\"@android:style/Theme.NoTitleBar.Fullscreen\"><activity android:name=\".MainActivity\" android:exported=\"true\" android:screenOrientation=\"portrait\" android:configChanges=\"orientation|screenSize|keyboardHidden\"><intent-filter><action android:name=\"android.intent.action.MAIN\"/><category android:name=\"android.intent.category.LAUNCHER\"/></intent-filter></activity></application></manifest>")'
+          $BUILD_TOOLS/aapt2 compile --dir build/apk/res -o build/res.zip
+          $BUILD_TOOLS/aapt2 link -o build/unaligned.apk -I $PLATFORM --manifest build/AndroidManifest.xml -A build/apk/assets build/res.zip
+          mkdir -p build/src/com/bakdash/official
+          printf 'package com.bakdash.official;\nimport android.app.Activity; import android.os.Bundle; import android.view.View; import android.webkit.*;\npublic class MainActivity extends Activity {\n private WebView w;\n protected void onCreate(Bundle b) {\n  super.onCreate(b);\n  getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_FULLSCREEN|View.SYSTEM_UI_FLAG_HIDE_NAVIGATION|View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY);\n  w = new WebView(this); WebSettings s = w.getSettings(); s.setJavaScriptEnabled(true); s.setDomStorageEnabled(true); s.setAllowFileAccess(true);\n  w.setWebViewClient(new WebViewClient()); setContentView(w); w.loadUrl("file:///android_asset/index.html");\n }\n public void onBackPressed() { if(w.canGoBack()) w.goBack(); }\n}\n' > build/src/com/bakdash/official/MainActivity.java
+          javac --release 8 -cp $PLATFORM -d build/obj build/src/com/bakdash/official/MainActivity.java
+          $BUILD_TOOLS/d8 --lib $PLATFORM --output build/apk build/obj/com/bakdash/official/MainActivity.class
+          cd build/apk && zip -u ../unaligned.apk classes.dex && cd ../..
+          $BUILD_TOOLS/zipalign -f 4 build/unaligned.apk build/aligned.apk
           keytool -genkeypair -v -keystore bakdash.jks -keyalg RSA -keysize 2048 -validity 10000 -alias bakdash -storepass Bakdash2026 -keypass Bakdash2026 -dname "CN=Bakdash Official, O=Bakdash, C=SY"
-          printf 'buildscript { repositories { google(); mavenCentral() } dependencies { classpath "com.android.tools.build:gradle:8.2.2" } }\nallprojects { repositories { google(); mavenCentral() } }\n' > build.gradle
-          cat << 'EOF' > app/build.gradle
-          plugins { id 'com.android.application' }
-          android {
-              namespace 'com.bakdash.official'
-              compileSdk 34
-              defaultConfig {
-                  applicationId "com.bakdash.official"
-                  minSdk 23
-                  targetSdk 34
-                  versionCode 1
-                  versionName "1.0"
-              }
-              signingConfigs {
-                  release {
-                      storeFile file('../bakdash.jks')
-                      storePassword 'Bakdash2026'
-                      keyAlias 'bakdash'
-                      keyPassword 'Bakdash2026'
-                  }
-              }
-              buildTypes {
-                  release {
-                      signingConfig signingConfigs.release
-                      minifyEnabled false
-                  }
-              }
-          }
-          EOF
-          python3 -c 'u="http://schemas.android."+"com/apk/res/android"; open("app/src/main/AndroidManifest.xml","w").write(f"<manifest xmlns:android=\"{u}\"><application android:label=\"بكداش\" android:hardwareAccelerated=\"true\" android:theme=\"@android:style/Theme.NoTitleBar.Fullscreen\"><activity android:name=\".MainActivity\" android:exported=\"true\" android:screenOrientation=\"portrait\" android:configChanges=\"orientation|screenSize|keyboardHidden\"><intent-filter><action android:name=\"android.intent.action.MAIN\"/><category android:name=\"android.intent.category.LAUNCHER\"/></intent-filter></activity></application></manifest>")'
-          printf 'package com.bakdash.official;\nimport android.app.Activity; import android.os.Bundle; import android.view.View; import android.webkit.*;\npublic class MainActivity extends Activity {\n private WebView w;\n protected void onCreate(Bundle b) {\n  super.onCreate(b);\n  getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_FULLSCREEN|View.SYSTEM_UI_FLAG_HIDE_NAVIGATION|View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY);\n  w = new WebView(this); WebSettings s = w.getSettings(); s.setJavaScriptEnabled(true); s.setDomStorageEnabled(true); s.setAllowFileAccess(true);\n  w.setWebViewClient(new WebViewClient()); setContentView(w); w.loadUrl("file:///android_asset/index.html");\n }\n public void onBackPressed() { if(w.canGoBack()) w.goBack(); }\n}\n' > app/src/main/java/com/bakdash/official/MainActivity.java
-          yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses >/dev/null 2>&1 || true
-          gradle assembleRelease
-          cp app/build/outputs/apk/release/app-release.apk Bakdash_Official_Signed.apk
+          $BUILD_TOOLS/apksigner sign --ks bakdash.jks --ks-pass pass:Bakdash2026 --key-pass pass:Bakdash2026 --out Bakdash_Official_Signed.apk build/aligned.apk
       - uses: actions/upload-artifact@v4
         with:
           name: Bakdash-Official-APK
