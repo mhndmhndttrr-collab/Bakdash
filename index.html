@@ -1,3 +1,30 @@
+<div id="bakdash-splash" style="position:fixed;inset:0;z-index:999999;background:radial-gradient(circle at center,#161b33 0%,#090b16 100%);display:flex;flex-direction:column;align-items:center;overflow:hidden;transition:opacity 0.6s ease;">
+  <div id="rope-wrap" style="display:flex;flex-direction:column;align-items:center;transform:translateY(-100%);animation:dropRope 1.5s cubic-bezier(0.22,1.28,0.36,1) forwards;">
+    <div style="width:4px;height:42vh;background:linear-gradient(to bottom,#ffd700,#ff8c00);box-shadow:0 0 12px #ffae00;"></div>
+    <div style="width:14px;height:14px;border-radius:50%;background:#ffd700;margin-top:-4px;box-shadow:0 0 10px #ffd700;"></div>
+    <div style="padding:14px 36px;margin-top:-2px;border-radius:18px;background:linear-gradient(135deg,#1e2749,#0f152b);border:3px solid #00e5ff;box-shadow:0 10px 30px rgba(0,229,255,0.45),inset 0 0 15px rgba(0,229,255,0.25);animation:swingTag 1.6s ease-in-out 1.4s infinite alternate;transform-origin:top center;">
+      <span style="font-family:sans-serif;font-size:48px;font-weight:900;color:#fff;text-shadow:0 0 15px #00e5ff,0 0 30px #0088ff;letter-spacing:2px;">بكداش</span>
+    </div>
+  </div>
+</div>
+<style>
+@keyframes dropRope {
+  0% { transform: translateY(-100%); }
+  70% { transform: translateY(4%); }
+  85% { transform: translateY(-2%); }
+  100% { transform: translateY(0%); }
+}
+@keyframes swingTag {
+  0% { transform: rotate(-3deg); }
+  100% { transform: rotate(3deg); }
+}
+</style>
+<script>
+setTimeout(() => {
+  const s = document.getElementById('bakdash-splash');
+  if (s) { s.style.opacity = '0'; setTimeout(() => s.remove(), 650); }
+}, 3200);
+</script>
 <!DOCTYPE html>
 <html lang="ar" dir="ltr">
 <head>
