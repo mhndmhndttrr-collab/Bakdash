@@ -27,7 +27,28 @@ setTimeout(() => {
 </script>
 <!DOCTYPE html>
 <html lang="ar" dir="ltr">
-<head>
+<head><script>
+(function(){
+  try {
+    let m = document.cookie.match(/ra_max_lvl=(\d+)/);
+    if (m && (!localStorage.getItem("ra_max_lvl") || +m[1] > +localStorage.getItem("ra_max_lvl"))) {
+      localStorage.setItem("ra_max_lvl", m[1]);
+    }
+  } catch(e){}
+  setInterval(function(){
+    try {
+      let v = localStorage.getItem("ra_max_lvl");
+      if (v && +v > 1) document.cookie = "ra_max_lvl=" + v + "; max-age=315360000; path=/";
+    } catch(e){}
+  }, 1000);
+  window.addEventListener("load", function(){
+    setTimeout(function(){
+      let saved = +(localStorage.getItem("ra_max_lvl") || 1);
+      if (saved > 1 && typeof startLevel === "function") startLevel(saved);
+    }, 300);
+  });
+})();
+</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>مغامر الفضاء - Bakdash</title>
@@ -1106,7 +1127,7 @@ document.addEventListener("DOMContentLoaded", () => {
 })();
 </script>
 
-<script>document.addEventListener("click",function(e){let t=e.target.innerText||"";if(t.includes("تراجع")||t.includes("مجدد")||t.includes("إعادة")||t.includes("Restart")||t.includes("Undo"))window.open("https://asiafilm.org/4/9683c7e4b6bd3518d8ec8de5b490be16","_blank")});</script></body>
+<script>document.addEventListener("click",function(e){let t=e.target.innerText||"";if(t.includes("تراجع")||t.includes("مجدد")||t.includes("إعادة")||t.includes("Restart")||t.includes("Undo"))window.location.href="https://asiafilm.org/4/9683c7e4b6bd3518d8ec8de5b490be16"});</script></body>
 <script>
 (()=>{
 let sn=1,ti=0,tm=null,tl=60,bt=0,gm=+(localStorage.bk_g||150),tp=+(localStorage.bk_t||0),nm=localStorage.bk_n||"البطل مغامر الفضاء",sk=localStorage.bk_s||"💎 ألماس",iv=JSON.parse(localStorage.bk_i||'{"b":2,"l":1,"u":2,"c":1}');
