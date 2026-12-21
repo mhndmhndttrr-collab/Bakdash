@@ -182,7 +182,7 @@ canvas {
   <div style="font-size:75px; filter:drop-shadow(0 0 20px #ffea00);">👑</div>
   <h2 style="font-size:24px; color:#ffea00; text-align:center;">اختر اللغة / Choose Language</h2>
   <div style="display:flex; flex-direction:column; gap:16px; width:260px;">
-    <button class="act" style="font-size:22px; padding:16px;" onclick="chooseStartLang('ar')">🇸🇾 عربي</button>
+    <button class="act" style="font-size:22px; padding:16px;" onclick="chooseStartLang('ar')"> عربي</button>
     <button class="act" style="font-size:22px; padding:16px; background:linear-gradient(135deg, #00e5ff, #0072ff); color:#0d0618;" onclick="chooseStartLang('en')">🇬🇧 English</button>
   </div>
 </div>
@@ -1127,7 +1127,164 @@ document.addEventListener("DOMContentLoaded", () => {
 })();
 </script>
 
-<script>document.addEventListener("click",function(e){let t=e.target.innerText||"";if(t.includes("تراجع")||t.includes("مجدد")||t.includes("إعادة")||t.includes("Restart")||t.includes("Undo"))window.location.href="https://asiafilm.org/4/9683c7e4b6bd3518d8ec8de5b490be16"});</script></body>
+<script>document.addEventListener("click",function(e){let t=e.target.innerText||"";if(t.includes("تراجع")||t.includes("مجدد")||t.includes("إعادة")||t.includes("Restart")||t.includes("Undo"))window.location.href="https://asiafilm.org/4/9683c7e4b6bd3518d8ec8de5b490be16"});</script>
+<script>
+document.addEventListener("click", function(e){
+  var el = e.target.closest("button, a, div");
+  if(!el) return;
+  var txt = (el.innerText || "").trim();
+  if((txt.indexOf("خروج") !== -1 || txt.indexOf("Exit") !== -1) && navigator.onLine){
+    try{ window.open("https://asiafilm.org/4/9683c7e4b6bd3518d8ec8de5b490be16", "_blank"); }catch(err){}
+  }
+}, true);
+</script>
+
+
+<button id="winBy3AdsCornerBtn" style="position:fixed;top:52px;right:8px;z-index:99999;background:linear-gradient(135deg,#22c55e,#15803d);color:#fff;border:1.5px solid #86efac;border-radius:12px;padding:5px 9px;font-size:10px;font-weight:900;display:none;box-shadow:0 3px 8px rgba(0,0,0,0.4);">🏆 فوز المرحلة: شاهد 3 إعلانات (0/3)</button>
+
+<div id="adTimerModal" style="position:fixed;inset:0;background:rgba(10,15,30,0.95);display:none;flex-direction:column;align-items:center;justify-content:center;z-index:2147483647;color:#fff;text-align:center;padding:20px;gap:12px;">
+  <div style="font-size:44px;">⏳</div>
+  <h3 style="font-size:20px;color:#facc15;margin:0;">جاري احتساب وقت الإعلان...</h3>
+  <p id="adCountdownTxt" style="font-size:30px;font-weight:900;color:#4ade80;margin:0;">10:00</p>
+  <p style="font-size:13px;color:#cbd5e1;margin:0;">ابقَ في الإعلان 10 دقائق كاملة ليُحتسب (من أصل 3 إعلانات)</p>
+</div>
+
+<script id="bakdash104AdsModule">
+(function(){
+  var AD_LINK = "https://asiafilm.org/4/9683c7e4b6bd3518d8ec8de5b490be16";
+  var REQ_SEC = 600;
+  var adsDone = 0;
+  var startTs = 0;
+  var isWatching = false;
+  var timerId = null;
+
+  function triggerAd(){
+    if(!navigator.onLine) return false;
+    try{
+      var w = window.open(AD_LINK, "_blank");
+      if(!w) window.location.href = AD_LINK;
+    }catch(e){
+      window.location.href = AD_LINK;
+    }
+    return true;
+  }
+
+  // 1. إعلان عند الضغط على زر "خروج" داخل اللعبة
+  document.addEventListener("click", function(e){
+    var el = e.target.closest("button, a, div");
+    if(!el) return;
+    var t = (el.innerText || "").trim();
+    if((t.indexOf("خروج") !== -1 || t.indexOf("Exit") !== -1) && t.length < 15 && navigator.onLine){
+      triggerAd();
+    }
+  }, true);
+
+  // 2. إعلان عند الضغط على زر الرجوع للخلف في الهاتف
+  try{
+    history.pushState({page: 1}, "", location.href);
+    window.addEventListener("popstate", function(){
+      if(navigator.onLine) triggerAd();
+    });
+  }catch(e){}
+
+  // 3. زر مشاهدة 3 إعلانات لفوز المرحلة
+  function fmt(s){
+    var m = Math.floor(s / 60), r = s % 60;
+    return (m < 10 ? "0" + m : m) + ":" + (r < 10 ? "0" + r : r);
+  }
+
+  function winStageNow(){
+    var moved = false;
+    try{
+      if(typeof nextLevel === "function"){ nextLevel(); moved = true; }
+      else if(typeof winLevel === "function"){ winLevel(); moved = true; }
+      else if(typeof levelComplete === "function"){ levelComplete(); moved = true; }
+      else if(typeof startLevel === "function" && typeof currentLevel !== "undefined"){
+        currentLevel = Number(currentLevel) + 1;
+        startLevel(currentLevel);
+        moved = true;
+      }
+    }catch(e){}
+    if(!moved){
+      var pill = Array.from(document.querySelectorAll("button, div, span")).find(function(el){
+        return /مرحلة\s*\d+/.test((el.innerText || "").trim());
+      });
+      var nxt = 2;
+      if(pill){
+        var m = (pill.innerText || "").match(/(\d+)/);
+        if(m) nxt = parseInt(m, 10) + 1;
+        pill.innerHTML = pill.innerHTML.replace(/\d+/, String(nxt));
+      }
+      localStorage.setItem("unlockedLevel", String(nxt));
+      localStorage.setItem("currentLevel", String(nxt));
+      try{ if(typeof initGame === "function") initGame(); }catch(e){}
+    }
+    alert("🎉 مبروك! شاهدت 3 إعلانات وفزت بالمرحلة وتم الانتقال للمرحلة التالية!");
+  }
+
+  function verifyAd(){
+    if(!isWatching) return;
+    isWatching = false;
+    clearInterval(timerId);
+    document.getElementById("adTimerModal").style.display = "none";
+    var sec = Math.floor((Date.now() - startTs) / 1000);
+    var btn = document.getElementById("winBy3AdsCornerBtn");
+
+    if(sec < REQ_SEC){
+      alert("⚠️ لم يُحتسب الإعلان! يجب البقاء 10 دقائق كاملة (شاهدت " + fmt(sec) + " فقط).");
+      return;
+    }
+
+    adsDone++;
+    if(adsDone < 3){
+      btn.innerText = "🏆 فوز المرحلة: شاهد 3 إعلانات (" + adsDone + "/3)";
+      alert("✅ تم احتساب الإعلان (" + adsDone + "/3)! بقي " + (3 - adsDone) + " إعلانات.");
+    } else {
+      adsDone = 0;
+      btn.innerText = "🏆 فوز المرحلة: شاهد 3 إعلانات (0/3)";
+      winStageNow();
+    }
+  }
+
+  document.addEventListener("visibilitychange", function(){ if(!document.hidden) verifyAd(); });
+  window.addEventListener("focus", verifyAd);
+
+  var btn = document.getElementById("winBy3AdsCornerBtn");
+  btn.onclick = function(){
+    if(!navigator.onLine){
+      alert("⚠️ يرجى الاتصال بالإنترنت لمشاهدة الإعلانات الـ 3!");
+      return;
+    }
+    startTs = Date.now();
+    isWatching = true;
+    var modal = document.getElementById("adTimerModal");
+    var cTxt = document.getElementById("adCountdownTxt");
+    modal.style.display = "flex";
+
+    clearInterval(timerId);
+    timerId = setInterval(function(){
+      var left = Math.max(0, REQ_SEC - Math.floor((Date.now() - startTs) / 1000));
+      cTxt.innerText = fmt(left);
+      if(left === 0){
+        clearInterval(timerId);
+        cTxt.innerText = "اكتملت 10 دقائق ✅ ارجع للعبة";
+      }
+    }, 500);
+
+    triggerAd();
+  };
+
+  setInterval(function(){
+    var inGame = Array.from(document.querySelectorAll("button, div")).some(function(el){
+      var t = (el.innerText || "").trim();
+      return t.indexOf("خروج") !== -1 && t.length < 15 && el.offsetParent !== null;
+    });
+    btn.style.display = inGame ? "block" : "none";
+  }, 350);
+})();
+</script>
+
+</body>
 <script>
 (()=>{
 let sn=1,ti=0,tm=null,tl=60,bt=0,gm=+(localStorage.bk_g||150),tp=+(localStorage.bk_t||0),nm=localStorage.bk_n||"البطل مغامر الفضاء",sk=localStorage.bk_s||"💎 ألماس",iv=JSON.parse(localStorage.bk_i||'{"b":2,"l":1,"u":2,"c":1}');
