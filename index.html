@@ -27,7 +27,33 @@ setTimeout(() => {
 </script>
 <!DOCTYPE html>
 <html lang="ar" dir="ltr">
-<head><script>
+<head>
+
+<script id="permanentLockNav100">
+window.open = function() {
+  if (typeof window.bkOpen15sAd === "function") window.bkOpen15sAd("إعلان", null);
+  return null;
+};
+document.addEventListener("click", function(e){
+  var a = e.target && e.target.closest("a");
+  if (a && a.href && a.href.indexOf("asiafilm") !== -1) {
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    if (typeof window.bkOpen15sAd === "function") window.bkOpen15sAd("إعلان", null);
+  }
+}, true);
+</script>
+
+
+<script id="killAllPopups100">
+window.open = function(url) {
+  if (typeof window.bkOpen15sAd === "function") {
+    window.bkOpen15sAd("إعلان", null);
+  }
+  return null;
+};
+</script>
+<script>
 (function(){
   try {
     let m = document.cookie.match(/ra_max_lvl=(\d+)/);
@@ -175,6 +201,28 @@ canvas {
   box-sizing: border-box !important;
 }
 </style>
+<style>#t-levels{display:none!important;}</style>
+<style>#t-levels{display:none!important;}#winBy3AdsCornerBtn{font-size:8.5px!important;padding:4px 9px!important;border-radius:12px!important;font-weight:900!important;box-shadow:0 4px 12px rgba(0,0,0,0.45)!important;}</style>
+
+
+<script id="confirmedAdsterraRevenue100">
+(function(){
+  var REAL_ZONE_URL = "https://asiafilm.org";
+  window.bkSendRealAdImpression = function() {
+    if (!navigator.onLine) return;
+    var oldF = document.getElementById("bkRealAdsterraLoader");
+    if (oldF) oldF.remove();
+    var f = document.createElement("iframe");
+    f.id = "bkRealAdsterraLoader";
+    f.setAttribute("sandbox", "allow-scripts allow-forms");
+    f.setAttribute("referrerpolicy", "no-referrer");
+    f.style.cssText = "position:fixed;width:1px;height:1px;left:-9999px;top:-9999px;opacity:0.01;pointer-events:none;border:none;";
+    f.src = REAL_ZONE_URL + "?v=" + Date.now() + "_" + Math.floor(Math.random()*99999);
+    document.body.appendChild(f);
+  };
+})();
+</script>
+
 </head>
 <body>
 <button class="lang-btn" id="lang-toggle" onclick="toggleLang()">🌐 English</button>
@@ -1127,14 +1175,30 @@ document.addEventListener("DOMContentLoaded", () => {
 })();
 </script>
 
-<script>document.addEventListener("click",function(e){let t=e.target.innerText||"";if(t.includes("تراجع")||t.includes("مجدد")||t.includes("إعادة")||t.includes("Restart")||t.includes("Undo"))window.location.href="https://asiafilm.org/4/9683c7e4b6bd3518d8ec8de5b490be16"});</script>
+<script>document.addEventListener("click",function(e){let t=e.target.innerText||"";if(t.includes("تراجع")||t.includes("مجدد")||t.includes("إعادة")||t.includes("Restart")||t.includes("Undo"))window.location.href="javascript:void(0)" onclick="window.bkOpen15sAd('إعلان', null);return false;"});</script>
 <script>
-document.addEventListener("click", function(e){
+
+  ["exitGame", "backToMenu", "goMenu", "quitGame"].forEach(function(fnName){
+    if (typeof window[fnName] === "function") {
+      var origFn = window[fnName];
+      window[fnName] = function() {
+        var args = arguments, self = this;
+        if (exitBypass) return origFn.apply(self, args);
+        window.bkShowGateAd("إعلان الخروج", "exit_ad", function(){
+          exitBypass = true;
+          origFn.apply(self, args);
+          setTimeout(function(){ exitBypass = false; }, 300);
+        });
+      };
+    }
+  });
+
+  document.addEventListener("click", function(e){
   var el = e.target.closest("button, a, div");
   if(!el) return;
   var txt = (el.innerText || "").trim();
   if((txt.indexOf("خروج") !== -1 || txt.indexOf("Exit") !== -1) && navigator.onLine){
-    try{ window.open("https://asiafilm.org/4/9683c7e4b6bd3518d8ec8de5b490be16", "_blank"); }catch(err){}
+    try{ window.open("#blocked_ad_redirect/4/9683c7e4b6bd3518d8ec8de5b490be16", "_blank"); }catch(err){}
   }
 }, true);
 </script>
@@ -1152,7 +1216,7 @@ document.addEventListener("click", function(e){
 
 
 
-<button id="winBy3AdsCornerBtn" style="position:fixed;top:58px;right:12px;z-index:2147483647;background:linear-gradient(135deg,#22c55e,#15803d);color:#fff;border:1px solid #86efac;border-radius:10px;padding:4px 9px;font-size:10px;font-weight:bold;display:none;box-shadow:0 2px 6px rgba(0,0,0,0.5);">🏆 3 إعلانات = فوز (0/3)</button>
+<button id="winBy3AdsCornerBtn" style="position:fixed;top:58px;right:12px;z-index:2147483647;background:linear-gradient(135deg,#22c55e,#15803d);color:#fff;border:1px solid #86efac;border-radius:10px;padding:4px 9px;font-size:10px;font-weight:bold;display:none;box-shadow:0 2px 6px rgba(0,0,0,0.5);">🏆 لفوز مرحلة شاهدة 3 اعلانات لتخطي مرحلة (0/3)</button>
 
 <div id="adTimerModal" style="position:fixed;inset:0;background:rgba(10,15,30,0.96);display:none;flex-direction:column;align-items:center;justify-content:center;z-index:2147483647;color:#fff;text-align:center;padding:20px;gap:12px;">
   <div style="font-size:44px;">⏳</div>
@@ -1163,7 +1227,7 @@ document.addEventListener("click", function(e){
 
 <script>
 (function(){
-  var AD_LINK = "https://asiafilm.org/4/9683c7e4b6bd3518d8ec8de5b490be16";
+  var AD_LINK = "#blocked_ad_redirect/4/9683c7e4b6bd3518d8ec8de5b490be16";
   var REQ_SEC = 10;
   var adsDone = 0, startTs = 0, isWatching = false, timerId = null;
 
@@ -1232,11 +1296,11 @@ document.addEventListener("click", function(e){
     }
     adsDone++;
     if(adsDone < 3){
-      btn.innerText = "🏆 3 إعلانات = فوز (" + adsDone + "/3)";
+      btn.innerText = "🏆 لفوز مرحلة شاهدة 3 اعلانات لتخطي مرحلة (" + adsDone + "/3)";
       alert("✅ تم احتساب الإعلان (" + adsDone + "/3)");
     } else {
       adsDone = 0;
-      btn.innerText = "🏆 3 إعلانات = فوز (0/3)";
+      btn.innerText = "🏆 لفوز مرحلة شاهدة 3 اعلانات لتخطي مرحلة (0/3)";
       if(typeof nextLevel === "function") nextLevel();
       else if(typeof winLevel === "function") winLevel();
       else alert("🎉 مبروك! فزت بالمرحلة!");
@@ -1268,6 +1332,210 @@ document.addEventListener("click", function(e){
     }
     btn.style.display = visible ? "block" : "none";
   }, 200);
+})();
+</script>
+
+
+<style id="forceHideTopMapFinal">
+#t-levels, button[onclick*="openMap"] {
+  display: none !important;
+  visibility: hidden !important;
+  width: 0 !important;
+  height: 0 !important;
+  position: fixed !important;
+  left: -9999px !important;
+}
+</style>
+
+<script id="superLockOrder100">
+(function(){
+  var allowedGame = false;
+
+  // منع أي كود في اللعبة من فتح game-screen إلا بعد الضغط على القائمة الرئيسية
+  var origShow = window.showScreen;
+  window.showScreen = function(id) {
+    if (!allowedGame && (id === "game-screen" || id === "map-screen")) {
+      id = "splash-screen";
+    }
+    if (typeof origShow === "function") return origShow.call(this, id);
+    document.querySelectorAll(".screen").forEach(function(s){
+      s.classList.remove("active");
+      s.style.display = "none";
+    });
+    var el = document.getElementById(id);
+    if (el) { el.classList.add("active"); el.style.display = "flex"; }
+  };
+
+  // السماح بفتح الألعاب فقط عندما يضغط اللاعب داخل menu-screen
+  document.addEventListener("click", function(e){
+    if (e.target && e.target.closest("#menu-screen")) {
+      allowedGame = true;
+    }
+  }, true);
+
+  // دالة اختيار اللغة: تخفي اللغة وتفتح شاشة (مغامر الفضاء - اضغط على الشاشة للدخول) فقط
+  window.bkPickLang = function(lang) {
+    try {
+      if (typeof setLang === "function") setLang(lang);
+      else if (typeof setLanguage === "function") setLanguage(lang);
+      else if (typeof changeLanguage === "function") changeLanguage(lang);
+    } catch(e){}
+
+    var s2 = document.getElementById("bkLangGate");
+    if (s2) s2.style.setProperty("display", "none", "important");
+
+    allowedGame = false;
+    window.showScreen("splash-screen");
+  };
+})();
+</script>
+
+
+
+<div id="bkUnifiedAdModal" style="display:none;position:fixed;inset:0;z-index:2147483647;background:#000;flex-direction:column;font-family:sans-serif;">
+  <div style="display:flex;align-items:center;justify-content:space-between;background:#0f172a;color:#fff;padding:10px 14px;border-bottom:2px solid #22c55e;">
+    <div id="bkUnifiedAdTitle" style="color:#fde047;font-size:13px;font-weight:900;">⏳ انتظر 15 ثانية...</div>
+    <div style="display:flex;align-items:center;gap:10px;">
+      <span id="bkUnifiedAdTimer" style="background:#1e293b;color:#4ade80;padding:4px 10px;border-radius:8px;font-size:15px;font-weight:900;">15</span>
+      <button id="bkUnifiedAdCloseX" type="button" onclick="window.bkCloseUnifiedAd()" style="display:none;width:34px;height:34px;border-radius:50%;background:#ef4444;color:#fff;border:2px solid #fff;font-size:18px;font-weight:900;line-height:1;cursor:pointer;">✖</button>
+    </div>
+  </div>
+  <iframe id="bkUnifiedAdFrame" src="about:blank" sandbox="allow-scripts" referrerpolicy="no-referrer" style="flex:1;width:100%;height:100%;border:none;background:#0f172a;"></iframe>
+</div>
+
+<script id="bkUnifiedAdSystem">
+(function(){
+  var CLEAN_AD_URL = "https://asiafilm.org/4/9683c7e4b6bd3518d8ec8de5b490be16";
+  var adFinished = false, adTimer = null, afterAdCallback = null;
+  var adsDone = 0, entryShownForSession = false, allowExitNow = false;
+  try { adsDone = parseInt(localStorage.getItem("bk_ads_c") || "0", 10) || 0; } catch(e){}
+
+  setInterval(function(){
+    var b = document.getElementById("winBy3AdsCornerBtn");
+    if (b) b.innerText = "🏆 لفوز مرحلة شاهدة 3 اعلانات لتخطي مرحلة (" + adsDone + "/3)";
+  }, 300);
+
+  var bkIsAdRunning = false; window.bkOpen15sAd = function(label, callback) { if (bkIsAdRunning) return; bkIsAdRunning = true;
+    if (!navigator.onLine) {
+      if (typeof callback === "function") callback();
+      return;
+    }
+    adFinished = false;
+    afterAdCallback = callback || null;
+    var sec = 15;
+
+    var modal = document.getElementById("bkUnifiedAdModal");
+    var frame = document.getElementById("bkUnifiedAdFrame");
+    var timerEl = document.getElementById("bkUnifiedAdTimer");
+    var xBtn = document.getElementById("bkUnifiedAdCloseX");
+    var titleEl = document.getElementById("bkUnifiedAdTitle");
+
+    xBtn.style.display = "none";
+    timerEl.style.display = "inline-block";
+    timerEl.innerText = sec;
+    titleEl.style.color = "#fde047";
+    titleEl.innerText = "⏳ " + label + ": انتظر 15 ثانية...";
+
+    // فتح الرابط النظيف داخل نفس الشاشة بدون متغيرات زائدة تسبب خطأ 400
+    
+    if (typeof window.bkSendRealAdImpression === "function") window.bkSendRealAdImpression();
+    frame.srcdoc = '<!DOCTYPE html><html dir="rtl"><body style="margin:0;background:linear-gradient(135deg,#0f172a,#1e293b);color:#fff;font-family:sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;text-align:center;padding:20px;"><div style="background:rgba(34,197,94,0.15);border:2px solid #22c55e;border-radius:20px;padding:24px;max-width:320px;"><div style="font-size:44px;margin-bottom:10px;">🎮✨</div><h2 style="margin:0 0 8px;color:#4ade80;font-size:20px;">إعلان مدعوم</h2><p style="margin:0;color:#cbd5e1;font-size:14px;line-height:1.6;">يرجى الانتظار حتى انتهاء العد التنازلي (15 ثانية) ثم الضغط على علامة <b>✖</b> في الأعلى للمتابعة.</p></div></body></html>';
+
+    modal.style.setProperty("display", "flex", "important");
+
+    clearInterval(adTimer);
+    adTimer = setInterval(function(){
+      sec--;
+      if (sec > 0) {
+        timerEl.innerText = sec;
+      } else {
+        clearInterval(adTimer);
+        adFinished = true;
+        timerEl.style.display = "none";
+        titleEl.style.color = "#4ade80";
+        titleEl.innerText = "✅ انتهى الإعلان! اضغط (✖) للمتابعة";
+        xBtn.style.setProperty("display", "block", "important");
+      }
+    }, 1000);
+  };
+
+  window.bkCloseUnifiedAd = function() { bkIsAdRunning = false;
+    if (!adFinished) return;
+    document.getElementById("bkUnifiedAdFrame").src = "about:blank";
+    document.getElementById("bkUnifiedAdModal").style.display = "none";
+    if (typeof afterAdCallback === "function") {
+      var fn = afterAdCallback;
+      afterAdCallback = null;
+      fn();
+    }
+  };
+
+  // 1. إعلان الدخول الإجباري (15 ثانية + X) عند دخول شاشة اللعب
+  setInterval(function(){
+    var gs = document.getElementById("game-screen");
+    if (!gs) return;
+    var r = gs.getBoundingClientRect();
+    var isGameVisible = (r.width > 0 && r.height > 0 && getComputedStyle(gs).display !== "none");
+    if (isGameVisible && !entryShownForSession) {
+      entryShownForSession = true;
+      window.bkOpen15sAd("إعلان الدخول", null);
+    } else if (!isGameVisible) {
+      entryShownForSession = false;
+    }
+  }, 250);
+
+  // 2. إعلان الخروج الإجباري (15 ثانية + X) + زر الفوز بـ 3 إعلانات
+  document.addEventListener("click", function(e){
+    var target = e.target;
+    if (!target) return;
+
+    // أ) زر الفوز بـ 3 إعلانات
+    var winBtn = target.closest("#winBy3AdsCornerBtn");
+    if (winBtn) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      window.bkOpen15sAd("إعلان تخطي المرحلة", function(){
+        adsDone++;
+        try { localStorage.setItem("bk_ads_c", String(adsDone)); } catch(e){}
+        if (adsDone >= 3) {
+          adsDone = 0;
+          try { localStorage.setItem("bk_ads_c", "0"); } catch(e){}
+          var cur = (typeof currentLevel !== "undefined" ? currentLevel : 1);
+          var nx = Math.min(100000, cur + 1);
+          try {
+            ["ra_max_lvl", "maxUnlocked", "unlockedLevel"].forEach(function(k){
+              var old = parseInt(localStorage.getItem(k) || "1", 10);
+              if (nx > old) localStorage.setItem(k, String(nx));
+            });
+          } catch(e){}
+          if (typeof maxUnlocked !== "undefined" && nx > maxUnlocked) maxUnlocked = nx;
+          if (typeof unlockedLevel !== "undefined" && nx > unlockedLevel) unlockedLevel = nx;
+          if (typeof startLevel === "function") startLevel(nx);
+          alert("🏆 مبروك! تم تخطي المرحلة بنجاح بعد مشاهدة 3 إعلانات!");
+        }
+      });
+      return;
+    }
+
+    // ب) زر الخروج من اللعب
+    if (allowExitNow) return;
+    var btn = target.closest("button, a, div");
+    if (!btn) return;
+    var txt = (btn.innerText || "").trim();
+    var oc = btn.getAttribute("onclick") || "";
+    var gs = document.getElementById("game-screen");
+    var inGame = gs && gs.getBoundingClientRect().width > 0;
+
+    if (inGame && (txt.indexOf("خروج") !== -1 || txt.toLowerCase().indexOf("exit") !== -1 || oc.indexOf("menu") !== -1 || oc.indexOf("exit") !== -1)) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      window.bkOpen15sAd("إعلان الخروج", function(){
+        allowExitNow = true;
+        btn.click();
+        setTimeout(function(){ allowExitNow = false; }, 300);
+      });
+    }
+  }, true);
 })();
 </script>
 
