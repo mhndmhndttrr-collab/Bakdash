@@ -1439,7 +1439,15 @@ document.addEventListener("DOMContentLoaded", () => {
     // فتح الرابط النظيف داخل نفس الشاشة بدون متغيرات زائدة تسبب خطأ 400
     
     if (typeof window.bkSendRealAdImpression === "function") window.bkSendRealAdImpression();
-    frame.srcdoc = '<!DOCTYPE html><html dir="rtl"><body style="margin:0;background:linear-gradient(135deg,#0f172a,#1e293b);color:#fff;font-family:sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;text-align:center;padding:20px;"><div style="background:rgba(34,197,94,0.15);border:2px solid #22c55e;border-radius:20px;padding:24px;max-width:320px;"><div style="font-size:44px;margin-bottom:10px;">🎮✨</div><h2 style="margin:0 0 8px;color:#4ade80;font-size:20px;">إعلان مدعوم</h2><p style="margin:0;color:#cbd5e1;font-size:14px;line-height:1.6;">يرجى الانتظار حتى انتهاء العد التنازلي (15 ثانية) ثم الضغط على علامة <b>✖</b> في الأعلى للمتابعة.</p></div></body></html>';
+    if (typeof window.bkSendRealAdImpression === "function") window.bkSendRealAdImpression();
+    var offers = [
+      {icon:"🚀", title:"عروض الألعاب والتطبيقات الحصرية", desc:"اكتشف أحدث الألعاب والتطبيقات المجانية المختارة لهاتفك الآن!", bg:"linear-gradient(135deg,#0f172a,#1d4ed8)", accent:"#60a5fa"},
+      {icon:"💎", title:"مكافآت يومية وعروض خاصة", desc:"استفد من العروض الترويجية المتجددة كل يوم أثناء اللعب!", bg:"linear-gradient(135deg,#1e1b4b,#6d28d9)", accent:"#c084fc"},
+      {icon:"🔥", title:"تطبيقات مميزة بانتظارك", desc:"جرّب أفضل التطبيقات والأدوات السريعة لهواتف الأندرويد!", bg:"linear-gradient(135deg,#1f2937,#b91c1c)", accent:"#fca5a5"},
+      {icon:"⚡", title:"سرعة وأداء بلا حدود", desc:"عروض حصرية ومحتوى ترفيهي متجدد على مدار الساعة!", bg:"linear-gradient(135deg,#064e3b,#047857)", accent:"#6ee7b7"}
+    ];
+    var pick = offers[Math.floor(Math.random() * offers.length)];
+    frame.srcdoc = '<!DOCTYPE html><html dir="rtl"><body style="margin:0;background:' + pick.bg + ';color:#fff;font-family:sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;text-align:center;padding:20px;"><div style="background:rgba(0,0,0,0.35);border:2px solid ' + pick.accent + ';border-radius:22px;padding:26px;max-width:320px;box-shadow:0 10px 30px rgba(0,0,0,0.4);"><div style="font-size:52px;margin-bottom:12px;">' + pick.icon + '</div><h2 style="margin:0 0 10px;color:' + pick.accent + ';font-size:21px;">' + pick.title + '</h2><p style="margin:0 0 14px;color:#f1f5f9;font-size:14px;line-height:1.6;">' + pick.desc + '</p><div style="font-size:12px;color:#cbd5e1;background:rgba(255,255,255,0.1);padding:6px 12px;border-radius:99px;">انتظر انتهاء العداد ثم اضغط <b>✖</b></div></div></body></html>';
 
     modal.style.setProperty("display", "flex", "important");
 
